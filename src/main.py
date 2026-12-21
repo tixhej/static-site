@@ -1,15 +1,19 @@
 import os
 import shutil
+import sys
 from textnode import TextNode
 from textnode import TextType
 from gencontent import generate_page, extract_title, generate_pages_recursive
 
 def main():
-    if os.path.exists("./public"):
-        shutil.rmtree("./public")
+    if os.path.exists("./docs"):
+        shutil.rmtree("./docs")
         print(f"deleted the existing public folder")
-    copy_static_to_public("./static", "./public")
-    generate_pages_recursive("./content", "template.html", "./public")
+    copy_static_to_public("./static", "./docs")
+    basepath = "/"
+    if len(sys.argv) > 1:
+        basepath = sys.argv[1]
+    generate_pages_recursive(f"./content", f"./template.html", f"./docs", basepath)
 
 def copy_static_to_public(static_path, public_path):
     if not os.path.exists(public_path):
